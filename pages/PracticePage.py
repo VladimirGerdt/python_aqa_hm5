@@ -29,7 +29,6 @@ class PracticePage(Page):
         self.city_options = page.locator('[id^="react-select-4-option"]')
         self.submit_button = page.locator('#submit')
 
-
     def go_to(self):
         self.page.goto("https://demoqa.com/automation-practice-form")
         return self

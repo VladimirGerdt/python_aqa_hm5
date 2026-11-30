@@ -31,3 +31,24 @@ def test_submit_registration_form(page):
     expect(practice.get_result_row("Hobbies")).to_contain_text("Music")
     expect(practice.get_result_row("Address")).to_contain_text("Томск")
     expect(practice.get_result_row("State and City")).to_contain_text("NCR Noida")
+
+
+def test_empty_form(page):
+    practice = PracticePage(page)
+    practice.go_to()
+    practice.submit_button.click()
+
+
+    modal = practice.get_result_modal()
+    expect(modal).not_to_be_visible()
+
+
+def test_invalid_email_and_mobile_block_submission(page):
+    practice = PracticePage(page)
+    practice.go_to()
+    practice.fill_email('test@test')
+    practice.mobile_number('123')
+    practice.submit_button.click()
+
+    expect(practice.email_input).to_have_css("border-color", "rgb(220, 53, 69)")
+    expect(practice.mobile_number_input).to_have_css("border-color", "rgb(220, 53, 69)")
